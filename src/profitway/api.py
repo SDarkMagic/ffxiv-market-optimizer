@@ -1,5 +1,6 @@
 import requests
 import json
+from enum import Enum
 from util import CostMetrics, RevenueMetrics, Filters, Jobs
 
 
