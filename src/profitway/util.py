@@ -109,42 +109,30 @@ class Filters(IntEnum):
     VPR_ARMS = 91
     PCT_ARMS = 92
 
+    @staticmethod
+    def get_member_from_str(filter_name: str):
+        filter_name = filter_name.upper()
+        filter_name.replace(" ", "_")
+        if filter_name not in Filters._member_names_:
+            return
+        return Filters._member_map_[filter_name]
+
 def parse_jobs(jobs: str) -> list[Jobs]:
     job_list = []
     if re.match(r'omni|all', jobs) != None:
         job_list.append(Jobs.OMNI)
         return job_list
 
-    pattern = re.compile(r"""
-        (?P<arm>arm(orer)?$) |
-        (?P<crp>carpenter|crp) |
-        (?P<bsm>blacksmith|bsm) |
-        (?P<gsm>goldsmith|gsm) |
-        (?P<ltw>leatherworker|ltw) |
-        (?P<wvr>weaver|wvr) |
-        (?P<alc>alc(hemist)?$) |
-        (?P<cul>cul(inarian)?$)
-    """, re.I)
+    pattern = re.compile(r"(?P<arm>arm(orer)?$)|(?P<crp>carpenter|crp)|(?P<bsm>blacksmith|bsm)|(?P<gsm>goldsmith|gsm)|(?P<ltw>leatherworker|ltw)|(?P<wvr>weaver|wvr)|(?P<alc>alc(hemist)?$)|(?P<cul>cul(inarian)?$)", re.I)
 
     for job in jobs.split(','):
-        match_object = pattern.fullmatch(job)
-        match match_object.lastgroup:
-            case 'arm':
-                job_list.append(Jobs.ARM)
-            case 'crp':
-                job_list.append(Jobs.CRP)
-            case 'bsm':
-                job_list.append(Jobs.BSM)
-            case 'gsm':
-                job_list.append(Jobs.GSM)
-            case 'ltw':
-                job_list.append(Jobs.LTW)
-            case 'wvr':
-                job_list.append(Jobs.WVR)
-            case 'alc':
-                job_list.append(Jobs.ALC)
-            case 'cul':
-                job_list.append(Jobs.CUL)
-            case _:
-                print(f'Error: The job "{job}" could not be parsed and will not be included in the search.')
+        match_object = pattern.match(job)
+        if not match_object:
+            print(f'Error: The job "{job}" could not be parsed and will not be included in the search.')
+            continue
+        cleaned_job = match_object.lastgroup.upper()
+        if cleaned_job not in Jobs._member_names_:
+            print(f'Error: The job "{job}" could not be found in job names and will not be included in the search.')
+        else:
+            job_list.append(Jobs._member_map_[cleaned_job])
     return job_list
