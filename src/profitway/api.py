@@ -1,5 +1,6 @@
 import requests
 import json
+import re
 from enum import Enum
 from util import CostMetrics, RevenueMetrics, Filters, Jobs
 
@@ -87,10 +88,22 @@ class CraftsimData:
         self.crafted_items = self.response['data']
         return
 
-    def sort_result_by_profit(self):
+    def sort_result_by_field(self, field_name="profitEst"):
         crafted_items_by_proft = {}
+        parent_field = None
+        if (re.match(r'revenue_(avg|home_min_listing|region_min_listing|median)', field_name)):
+            parent_field = 'revenueEst'
+        elif (re.match(r'material_(min_listing_cost|avg_cost|median_cost)', field_name)):
+            parent_field = 'costEst'
+        elif (field_name == 'profitEst'):
+            pass
+        else:
+            print(f'Sort field provided, "{field_name}" was not a valid option. Failed to sort output')
+            return
+
         for item in self.response['data']:
-            crafted_items_by_proft[str(item['profitEst'])] = item
+            target_field_value = item[field_name] if parent_field == None else item[parent_field][field_name]
+            crafted_items_by_proft[str(target_field_value)] = item
 
         self.crafted_items.clear()
 

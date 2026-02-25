@@ -3,9 +3,9 @@ import datetime
 from api import *
 
 def main():
-    craftsim = CraftsimData("Seraph", cost_metric=CostMetrics.MAT_AVG_COST, revenue_metric=RevenueMetrics.REV_AVG)
-    craftsim.call_craftsim_post(10, 100000, 100000, jobs=[Jobs.BSM, Jobs.ALC, Jobs.ARM, Jobs.CRP, Jobs.GSM, Jobs.LTW, Jobs.WVR], lvl_upper_limit=1000, hide_expert_recipes=False)
-    craftsim.sort_result_by_profit()
+    craftsim = CraftsimData("Leviathan", cost_metric=CostMetrics.MAT_MIN_COST, revenue_metric=RevenueMetrics.REV_REG_MIN)
+    craftsim.call_craftsim_post(50, 75000, 1000000, jobs=[Jobs.BSM, Jobs.ALC, Jobs.ARM], lvl_upper_limit=90, hide_expert_recipes=True)
+    craftsim.sort_result_by_field()
     today = datetime.date.today()
     file_name = f'./output_{today.isoformat()}.json'
     with open(file_name, 'wt') as output:
