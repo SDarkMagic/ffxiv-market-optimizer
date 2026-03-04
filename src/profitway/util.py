@@ -1,16 +1,33 @@
 import re
 from enum import Enum, StrEnum, IntEnum
 
+
 class CostMetrics(StrEnum):
     MAT_AVG_COST = "material_avg_cost"
     MAT_MED_COST = "material_median_cost"
     MAT_MIN_COST = "material_min_listing_cost"
+
+    @staticmethod
+    def get_member_from_index(index: int):
+        if index >= len(CostMetrics._member_names_):
+            print('Invalid cost metric index')
+            return
+        member_name = CostMetrics._member_names_[index]
+        return CostMetrics._member_map_[member_name]
 
 class RevenueMetrics(StrEnum):
     REV_AVG = 'revenue_avg'
     REV_MED = 'revenue_median'
     REV_HOME_MIN = 'revenue_home_min_listing'
     REV_REG_MIN = 'revenue_region_min_listing'
+
+    @staticmethod
+    def get_member_from_index(index: int):
+        if index >= len(RevenueMetrics._member_names_):
+            print('Invalid revenue metric index')
+            return
+        member_name = RevenueMetrics._member_names_[index]
+        return RevenueMetrics._member_map_[member_name]
 
 class Jobs(IntEnum):
     OMNI = 0
